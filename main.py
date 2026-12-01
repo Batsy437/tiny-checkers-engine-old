@@ -120,7 +120,8 @@ def pp(p):
  return tuple(B),sd=='b'
 def pm(mv,B,bl):
  q=[(ord(mv[i])-97)+(int(mv[i+1])-1)*8 for i in range(0,len(mv),2)];f=q[0];t=q[-1];cp=0
- for a,b in zip(q,q[1:]):cp|=1<<((a+b)//2)
+ for a,b in zip(q,q[1:]):
+  if abs(b-a)>10:cp|=1<<((a+b)//2)
  cr=(bl and(B[0]>>f)&1 and t>=56)or((not bl)and(B[2]>>f)&1 and t<8)
  return(f,t,cp,cr)
 if __name__=='__main__':
@@ -132,7 +133,7 @@ if __name__=='__main__':
    if len(lm)==1:mv=lm[0]
    else:
     ms=[pm(x,B,bl)for x in lm]
-    b=rt(B,bl,ms)
+    b=rt(B,bl,ms[:])
     mv=lm[ms.index(b)]
    if mv not in lm:mv=lm[0]
    g=post('/move',{'game':g['game'],'move':mv})
