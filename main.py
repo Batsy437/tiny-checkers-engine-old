@@ -7,7 +7,7 @@ for s in range(64):
 A=(6,2,0,4,8,14,22,0);C=(-3,1,4,4,4,4,1,-3);D=(0,2,4,4,4,4,2,0);E=(-4,2,6,6,6,6,2,-4)
 PM=[A[q//8]+C[q%8]for q in range(64)];PK=[D[q//8]+E[q%8]for q in range(64)]
 Z=((PM,100),(PK,250),(PM,-100),(PK,-250))
-T={};N=0;BUD=12000
+T={};N=0;BUD=20000
 class X(Exception):pass
 def cs(m):return-m[2].bit_count()
 def bt(b):
